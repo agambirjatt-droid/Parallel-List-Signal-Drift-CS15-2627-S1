@@ -5,3 +5,71 @@ expected = [
 received = [
     41, 67, 89, 6, 40, 40, 55, 4, 80, 26, 24, 21, 60, 59, 85, 98, 49, 53, 22, 28, 86, 47, 12, 21, 17, 39, 48, 33, 19, 50, 11, 86, 84, 62, 14, 41, 1, 71, 10, 83, 34, 82, 58, 8, 8, 46, 31, 4, 83, 58, 87, 100, 53, 21, 56, 53, 73, 22, 70, 14, 50, 101, 63, 20, 59, 3, 61, 5, 18, 58, 85, 68, 89, 55, 65, 50, 14, 104, 2, 1, 47, 27, 6, 88, 6, 43, 77, 13, 43, 66, 11, 93, 94, 53, 68, 6, 53, 36, 101, 81, 40, 12, 3, 63, 16, 14, 66, 103, 76, 50, 83, 35, 24, 9, 43, 11, 70, 21, 64, 13, 26, 72, 57, 10, 50, 84, 21, 27, 53, 7, 4, 58, 61, 19, 82, 3, 90, 10, 13, 67, 73, 27, 83, 80, 80, 32, 88, 61, 109, 30, 54, 70, 103, 92, 18, 80, 18, 96, 91, 76, 79, 67, 14, 76, 5, 83, 45, 35, 93, 18, 82, 78, 6, 61, 56, 15, 26, 88, 13, 81, 92, 59, 22, 54, 35, 76, 20, 56, 24, 15, 34, 77, 38, 34, 83, 86, 70, 48, 30, 29
 ]
+
+
+
+drift = []
+
+for i in range(len(expected)):
+    absolute_drift = abs(expected[i] - received[i])
+    drift.append(absolute_drift)
+
+
+for i in range(len(expected)):
+    print("Whats expected:", expected[i])
+    print("Received:", received[i])
+    print("Drift:", drift[i])
+    print()
+
+total_drift = sum(drift)
+print("The Total Drift is:", total_drift)
+
+average_drift = total_drift / len(drift)
+print("The result for Average Drift is:", average_drift)
+
+
+positive_drift = 0
+negative_drift = 0
+for i in range(len(expected)):
+    if received[i] > expected[i]:
+        positive_drift += 1
+
+    elif received[i] < expected[i]:
+        negative_drift += 1
+
+print(" Results for Positive Drift Count are:", positive_drift)
+print("Negative drift results are:" , negative_drift)
+
+
+while True:
+    try:
+        excellent_threshold = int(input("Please enter the excellent signal threshold:"))
+        acceptable_threshold = int(input(" Enter the acceptable Signal threshold: "))
+
+        if excellent_threshold > acceptable_threshold:
+            print(" The excellent threshold cannot be bigger than the acceptable threshold. Please try again.")
+            continue
+
+
+        break
+
+    except ValueError:
+        print(" Please try again by entering valid numbers.")
+
+
+excellent = 0
+acceptable = 0
+poor = 0
+
+for value in drift:
+    if value <= excellent_threshold:
+        excellent += 1
+    elif value <= acceptable_threshold:
+        acceptable += 1
+
+    else:
+        poor += 1
+
+print(" These are the excellent readings:", excellent)
+print("The following are acceptable readings:", acceptable)
+print("the poor readings are:", poor)
